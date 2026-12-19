@@ -1,19 +1,408 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Venta_pc</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda especializada en componentes de PC, procesadores, tarjetas gráficas y hardware de alto rendimiento.">
+  <title>CoreTech | Tienda de Hardware y Componentes de PC</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-    <h1>Mi primera paguina web</h1>
-    <p>Bienvenidos a mi sitio web</p>
-</header>
-<nav>
-<a href="#">  Incio   </a>
-<a href="#Nosostros">  Sobre mi  </a>
-<a href="#Contactos">     Conocenos      </a>
-</nav>
+
+
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+
+  <header class="site-header" role="banner">
+    <div class="header-top">
+      <a href="/" class="logo" aria-label="CoreTech - Ir a la página de inicio">
+        CORE<span>TECH</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link active" aria-current="page">Inicio</a></li>
+          <li><a href="/procesadores" class="nav-link">Procesadores</a></li>
+          <li><a href="/tarjetas-graficas" class="nav-link">Tarjetas Gráficas</a></li>
+          <li>
+            <a href="/carrito" class="nav-link nav-link--cart" aria-label="Ver carrito de compras, 0 artículos">
+              Carrito (<output id="cart-count" for="add-gpu add-cpu add-ram" aria-live="polite">0</output>)
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <form action="/buscar" method="get" role="search" aria-label="Buscar componentes" class="search-bar">
+      <div class="field-group">
+        <label for="search-query">Buscar componente:</label>
+        <input
+          id="search-query"
+          name="q"
+          type="search"
+          placeholder="Ej. RTX 4080, Ryzen 9, DDR5"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="field-group">
+        <label for="category-filter">Categoría:</label>
+        <select id="category-filter" name="categoria">
+          <option value="all" selected>Todas las categorías</option>
+          <option value="gpu">Tarjetas gráficas</option>
+          <option value="cpu">Procesadores</option>
+          <option value="ram">Memoria RAM</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Aplicar búsqueda</button>
+        <button type="reset" class="btn-secondary">Limpiar</button>
+      </div>
+    </form>
+  </header>
+
+
+  <main id="contenido-principal" tabindex="-1">
+    <section aria-labelledby="titulo-destacados">
+      <div class="catalog-toolbar">
+        <h1 id="titulo-destacados" class="section-title">Hardware Destacado</h1>
+
+        <fieldset class="sort-group">
+          <legend>Ordenar resultados por</legend>
+          <label><input type="radio" name="sort" value="relevance" checked> Relevancia</label>
+          <label><input type="radio" name="sort" value="price-asc"> Precio: menor a mayor</label>
+          <label><input type="radio" name="sort" value="price-desc"> Precio: mayor a menor</label>
+        </fieldset>
+      </div>
+
+      <ul class="product-grid" aria-label="Lista de productos destacados">
+
+        <li>
+          <article class="card" aria-labelledby="prod-gpu-4080">
+            <div>
+              <figure class="product-media">
+                <img
+                  src="Image/Gemini_Generated_Image_k5zsd7k5zsd7k5zs (1).jpg"
+                  alt="Tarjeta gráfica NVIDIA GeForce RTX 4080 Super de triple ventilador"
+                  width="300"
+                  height="200"
+                  loading="lazy"
+                >
+                <figcaption class="product-specs">
+                  16GB GDDR6X · Arquitectura Ada Lovelace · Ray Tracing de 3.ª Gen
+                </figcaption>
+              </figure>
+
+              <h2 id="prod-gpu-4080" class="product-title">Tarjeta Gráfica RTX 4080 Super</h2>
+
+              <details class="tech-details">
+                <summary>Ver especificaciones técnicas completas</summary>
+                <dl>
+                  <dt>Memoria</dt>
+                  <dd>16GB GDDR6X</dd>
+                  <dt>Arquitectura</dt>
+                  <dd>NVIDIA Ada Lovelace</dd>
+                  <dt>Disponibilidad</dt>
+                  <dd>En stock</dd>
+                </dl>
+              </details>
+            </div>
+
+            <footer class="card-footer">
+              <p class="price-wrap">
+                Precio: <data value="999.00" class="price">$999.00</data>
+              </p>
+
+              <form action="/carrito/agregar" method="post" class="purchase-form">
+                <input type="hidden" name="sku" value="GPU-4080S">
+                <label for="qty-gpu">Cantidad:</label>
+                <input
+                  id="qty-gpu"
+                  name="cantidad"
+                  type="number"
+                  value="1"
+                  min="1"
+                  max="10"
+                  step="1"
+                  required
+                >
+                <button
+                  id="add-gpu"
+                  type="submit"
+                  class="btn-primary"
+                  aria-label="Comprar Tarjeta Gráfica RTX 4080 Super"
+                >
+                  Comprar
+                </button>
+              </form>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="card" aria-labelledby="prod-Fuente-poder">
+            <div>
+              <figure class="product-media">
+                <img
+                  src="Image/Gemini_Generated_Image_sbqikpsbqikpsbqi (1).jpg"
+                  alt="Fuentede poder de 50 wwt"
+                  width="300"
+                  height="200"
+                  loading="lazy"
+                >
+                <figcaption class="product-specs">
+                  Cable ATX de 24 pines· VEntilador para enfirar
+                </figcaption>
+              </figure>
+
+              <h2 id="prod-gabinete" class="product-title">Fuente de poder de 50 W</h2>
+
+              <details class="tech-details">
+                <summary>Ver especificaciones técnicas completas</summary>
+                <dl>
+                  <dt>ATX Motherboard</dt>
+                  <dd>24 pines</dd>
+                  <dt>Voltaje</dt>
+                  <dd>5V, 12V</dd>
+                  <dt>Disponibilidad</dt>
+                  <dd>En stock</dd>
+                </dl>
+              </details>
+            </div>
+
+            <footer class="card-footer">
+              <p class="price-wrap">
+                Precio: <data value="299.00" class="price">$299.00</data>
+              </p>
+
+              <form action="/carrito/agregar" method="post" class="purchase-form">
+                <input type="hidden" name="sku" value="Fuente-poder">
+                <label for="qty-gpu">Cantidad:</label>
+                <input
+                  id="qty-gpu"
+                  name="cantidad"
+                  type="number"
+                  value="1"
+                  min="1"
+                  max="10"
+                  step="1"
+                  required
+                >
+                <button
+                  id="add-gpu"
+                  type="submit"
+                  class="btn-primary"
+                  aria-label="Comprar Fuente de poder"
+                >
+                  Comprar
+                </button>
+              </form>
+            </footer>
+          </article>
+        </li>
+        
+        <li>
+          <article class="card" aria-labelledby="prod-Gabinete">
+            <div>
+              <figure class="product-media">
+                <img
+                  src="Image/Gemini_Generated_Image_sbqikpsbqikpsbqi (2).jpg"
+                  alt="Gabinete con base para motherboard"
+                  width="300"
+                  height="200"
+                  loading="lazy"
+                >
+                <figcaption class="product-specs">
+                  Color carbon profundo · Base mother board · Base ventiladores
+                </figcaption>
+              </figure>
+
+              <h2 id="prod-cpu-7950x" class="product-title">Gabinete gamer</h2>
+
+              <details class="tech-details">
+                <summary>Ver especificaciones técnicas completas</summary>
+                <dl>
+                  <dt>Color</dt>
+                  <dd>Carbon Profundo</dd>
+                  <dt>Material</dt>
+                  <dd>Acero Inoxidable</dd>
+                  <dt>Diponiblidad</dt>
+                  <dd>En stock</dd>
+                </dl>
+              </details>
+            </div>
+
+            <footer class="card-footer">
+              <p class="price-wrap">
+                Precio: <data value="199.00" class="price">$199.00</data>
+              </p>
+
+              <form action="/carrito/agregar" method="post" class="purchase-form">
+                <input type="hidden" name="sku" value="Gabinete">
+                <label for="qty-cpu">Cantidad:</label>
+                <input
+                  id="qty-cpu"
+                  name="cantidad"
+                  type="number"
+                  value="1"
+                  min="1"
+                  max="10"
+                  step="1"
+                  required
+                >
+                <button
+                  id="add-cpu"
+                  type="submit"
+                  class="btn-primary"
+                  aria-label="Comprar Gabinete gamer"
+                >
+                  Comprar
+                </button>
+              </form>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="card" aria-labelledby="prod-cpu-7950x">
+            <div>
+              <figure class="product-media">
+                <img
+                  src="Image/Gemini_Generated_Image_k5zsd7k5zsd7k5zs.jpg"
+                  alt="Procesador AMD Ryzen 9 7950X serie 7000"
+                  width="300"
+                  height="200"
+                  loading="lazy"
+                >
+                <figcaption class="product-specs">
+                  16 núcleos · 32 hilos · Hasta 5.7 GHz · Socket AM5
+                </figcaption>
+              </figure>
+
+              <h2 id="prod-cpu-7950x" class="product-title">Procesador Ryzen 9 7950X</h2>
+
+              <details class="tech-details">
+                <summary>Ver especificaciones técnicas completas</summary>
+                <dl>
+                  <dt>Núcleos e hilos</dt>
+                  <dd>16 núcleos / 32 hilos</dd>
+                  <dt>Frecuencia máxima</dt>
+                  <dd>Hasta 5.7 GHz</dd>
+                  <dt>Socket</dt>
+                  <dd>AM5</dd>
+                </dl>
+              </details>
+            </div>
+
+            <footer class="card-footer">
+              <p class="price-wrap">
+                Precio: <data value="549.00" class="price">$549.00</data>
+              </p>
+
+              <form action="/carrito/agregar" method="post" class="purchase-form">
+                <input type="hidden" name="sku" value="CPU-7950X">
+                <label for="qty-cpu">Cantidad:</label>
+                <input
+                  id="qty-cpu"
+                  name="cantidad"
+                  type="number"
+                  value="1"
+                  min="1"
+                  max="10"
+                  step="1"
+                  required
+                >
+                <button
+                  id="add-cpu"
+                  type="submit"
+                  class="btn-primary"
+                  aria-label="Comprar Procesador Ryzen 9 7950X"
+                >
+                  Comprar
+                </button>
+              </form>
+            </footer>
+          </article>
+        </li>
+
+
+        <li>
+          <article class="card" aria-labelledby="prod-ram-ddr5">
+            <div>
+              <figure class="product-media">
+                <img
+                  src="/Image/Gemini_Generated_Image_k5zsd7k5zsd7k5zs (3).jpg"
+                  alt="Kit de dos módulos de memoria RAM DDR5 de 32GB con iluminación RGB"
+                  width="300"
+                  height="200"
+                  loading="lazy"
+                >
+                <figcaption class="product-specs">
+                  Kit 2x16GB · 6000MHz CL30 · Intel XMP y AMD EXPO
+                </figcaption>
+              </figure>
+
+              <h2 id="prod-ram-ddr5" class="product-title">Memoria RAM DDR5 32GB RGB</h2>
+
+              <details class="tech-details">
+                <summary>Ver especificaciones técnicas completas</summary>
+                <dl>
+                  <dt>Capacidad</dt>
+                  <dd>32GB (2x16GB)</dd>
+                  <dt>Velocidad</dt>
+                  <dd>6000MHz CL30</dd>
+                  <dt>Perfiles</dt>
+                  <dd>Intel XMP / AMD EXPO</dd>
+                </dl>
+              </details>
+            </div>
+
+            <footer class="card-footer">
+              <p class="price-wrap">
+                Precio: <data value="119.00" class="price">$119.00</data>
+              </p>
+
+              <form action="/carrito/agregar" method="post" class="purchase-form">
+                <input type="hidden" name="sku" value="RAM-DDR5-32">
+                <label for="qty-ram">Cantidad:</label>
+                <input
+                  id="qty-ram"
+                  name="cantidad"
+                  type="number"
+                  value="1"
+                  min="1"
+                  max="10"
+                  step="1"
+                  required
+                >
+                <button
+                  id="add-ram"
+                  type="submit"
+                  class="btn-primary"
+                  aria-label="Comprar Memoria RAM DDR5 32GB RGB"
+                >
+                  Comprar
+                </button>
+              </form>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <nav aria-label="Enlaces legales y de soporte">
+      <ul class="footer-links">
+        <li><a href="/garantias">Política de Garantías</a></li>
+        <li><a href="/terminos">Términos y Condiciones</a></li>
+        <li><a href="/privacidad">Política de Privacidad</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">
+      <small>&copy; <time datetime="2026">2026</time> CoreTech Hardware Store. Todos los derechos reservados.</small>
+    </p>
+  </footer>
+
 </body>
 </html>

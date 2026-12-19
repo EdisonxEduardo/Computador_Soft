@@ -1,68 +1,387 @@
-body{
-font-family: 'Times New Roman', Times, serif;
-background-color: #F0F9FF;
-margin: 0;
-text-align: center;
+:root {
+  --bg-primary: #0f172a;      /* 60% Fondo Principal - Azul Pizarra Oscuro */
+  --bg-secondary: #1e293b;    /* 30% Secundario - Gris Azulado */
+  --accent-primary: #06b6d4;  /* 10% Acento Principal - Cian Eléctrico */
+  --text-primary: #f8fafc;    /* Texto Principal - Blanco Humo */
+  --text-secondary: #94a3b8;  /* Texto Secundario - Gris Claro */
+  --border-subtle: rgba(148, 163, 184, 0.2);
 }
-header{
-background-color: #0F172A;
-color: aliceblue;
-padding: 20px;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-nav {
-  background-color: #0D9488;
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Indicador visible de foco para navegación por teclado */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Skip link: oculto hasta recibir foco */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Encabezado y navegación (30% Secundario) */
+.site-header {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 2rem;
+}
+
+.header-top {
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.logo span {
+  color: var(--accent-primary);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border-color: var(--border-subtle);
+}
+
+.nav-link--cart {
+  color: var(--accent-primary);
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+.nav-link--cart:hover {
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* Barra de búsqueda y filtros */
+.search-bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 200px;
+}
+
+.field-group label,
+.sort-group legend,
+.purchase-form label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.search-bar input,
+.search-bar select,
+.purchase-form input[type="number"] {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Contenido principal */
+main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  color: var(--text-primary);
+}
+
+.sort-group {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.sort-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+/* Cuadrícula de productos */
+.product-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-grid > li {
+  display: flex;
+}
+
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.product-media {
+  margin-bottom: 1rem;
+}
+
+.product-media img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.product-specs {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.product-title {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+/* Detalles desplegables nativos */
+.tech-details {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.tech-details summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.tech-details dl {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tech-details dt {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.35rem;
+}
+
+.tech-details dd {
+  margin-left: 0;
+}
+
+/* Pie de tarjeta y controles de compra */
+.card-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.price-wrap {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.purchase-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.purchase-form input[type="number"] {
+  width: 4.5rem;
+}
+
+/* Botones (10% Acento Principal y secundario sobrio) */
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--accent-primary);
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-secondary);
+}
+
+/* Pie de página (30% Secundario) */
+.site-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.5rem 2rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.footer-links {
+  list-style: none;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px; /* Espacio limpio entre cada botón */
-  padding: 14px 20px;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Estilo base común a todos los botones */
-.btn-nav {
-  display: inline-block;
+.footer-links a {
+  color: var(--text-secondary);
   text-decoration: none;
-  color: #FFFFFF;
-  background-color: rgba(15, 23, 42, 0.35);
-  border: 2px solid transparent;
-  border-radius: 8px;
-  padding: 8px 18px;
-  font-size: 0.95rem;
-  transition: all 0.25s ease;
+  font-size: 0.9rem;
 }
 
-/* Botón 1: Inicio */
-.btn-inicio {
-  font-family: 'Space Grotesk', sans-serif;
-  border-color: #22D3EE;
+.footer-links a:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
 }
 
-.btn-inicio:hover {
-  background-color: #22D3EE;
-  color: #0F172A;
-  transform: translateY(-2px);
-}
-
-/* Botón 2: Sobre mí */
-.btn-sobre-mi {
-  font-family: 'Poppins', sans-serif;
-  border-color: #34D399;
-}
-
-.btn-sobre-mi:hover {
-  background-color: #34D399;
-  color: #0F172A;
-  transform: translateY(-2px);
-}
-
-/* Botón 3: Conócenos */
-.btn-conocenos {
-  font-family: 'Montserrat', sans-serif;
-  border-color: #FBBF24;
-}
-
-.btn-conocenos:hover {
-  background-color: #FBBF24;
-  color: #0F172A;
-  transform: translateY(-2px);
+.copyright {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
 }
